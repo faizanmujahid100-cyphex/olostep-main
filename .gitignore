@@ -1,0 +1,55 @@
+# Local configuration and credentials
+.env*
+!/.env.example
+.envrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.credentials.json
+service-account*.json
+secrets/
+.vercel/
+.neon/
+.neon-tools/
+.scout/
+/scripts/link-neon.cjs
+
+# Dependencies and generated output
+node_modules/
+.next/
+.worker/
+out/
+dist/
+build/
+coverage/
+.turbo/
+.cache/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+*.pid
+.offline.cjs
+playwright-report/
+test-results/
+
+# Local database files and lead exports
+*.sqlite*
+*.db
+*.dump
+/exports/
+/Scout-leads-*.csv
+/Scout-leads-*.xlsx
+
+# Editor, OS and local reference files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.tmp
+/Agents at Work event day deck.pdf
+/AGENTS.md

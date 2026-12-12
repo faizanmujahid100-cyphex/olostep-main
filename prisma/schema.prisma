@@ -1,0 +1,53 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model Job {
+ id String @id @default(cuid())
+ ownerUsername String
+ owner Owner @relation(fields:[ownerUsername],references:[username],onDelete:Restrict)
+ input Json
+ status String @default("Queued")
+ stage String @default("Waiting for worker")
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ credits Float @default(0)
+ attempts Int @default(0)
+ leads Lead[]
+ @@index([ownerUsername,createdAt])
+ @@index([status,createdAt])
+}
+model Lead {
+ id String @id @default(cuid())
+ jobId String
+ job Job @relation(fields:[jobId],references:[id])
+ domain String
+ name String
+ url String
+ report Json
+ score Int
+ proposal String @default("")
+ phase String @default("New")
+ createdAt DateTime @default(now())
+ @@unique([jobId,domain])
+}
+
+model Owner {
+  username String @id
+  passwordHash String?
+  jobs Job[]
+  attempts Int @default(0)
+  windowStart DateTime @default(now())
+  sessions Session[]
+}
+
+model Session {
+  digest String @id
+  username String
+  owner Owner @relation(fields:[username],references:[username],onDelete:Cascade)
+  expiresAt DateTime
+  @@index([expiresAt])
+}

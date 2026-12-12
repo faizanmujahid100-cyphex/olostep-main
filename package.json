@@ -1,0 +1,40 @@
+{
+  "name": "cyphex-scout",
+  "private": true,
+  "scripts": {
+    "auth:init": "prisma migrate deploy && tsc -p tsconfig.worker.json && node --env-file-if-exists=.env scripts/setup-owner.cjs --initialize",
+    "auth:setup":"prisma migrate deploy && tsc -p tsconfig.worker.json && node --env-file-if-exists=.env scripts/setup-owner.cjs",
+    "db:check": "node --env-file=.env scripts/check-db.cjs",
+    "dev": "next dev --webpack -H 127.0.0.1",
+    "build": "node scripts/generate.cjs && next build --webpack",
+    "start": "next start -H 127.0.0.1",
+    "worker": "tsc -p tsconfig.worker.json && node --env-file=.env .worker/worker.js",
+    "lint": "eslint app lib worker.ts",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "node scripts/generate.cjs",
+    "test": "tsc -p tsconfig.worker.json && node --test tests/scoring.cjs tests/exports.cjs tests/olostep.cjs tests/prospects.cjs"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "@vis.gl/react-google-maps": "1.10.2",
+    "class-variance-authority": "0.7.1",
+    "fflate": "0.8.3",
+    "lucide-react": "0.525.0",
+    "next": "16.5.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "22",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.3",
+    "postcss": "8",
+    "prettier": "3.8.1",
+    "prisma": "6.19.3",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3"
+  }
+}

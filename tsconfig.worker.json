@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": ".worker",
+    "noEmit": false,
+    "incremental": false,
+    "allowJs": false
+  },
+  "include": ["worker.ts", "lib/**/*.ts"]
+}

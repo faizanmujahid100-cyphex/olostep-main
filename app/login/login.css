@@ -1,0 +1,66 @@
+.shell.loginShell {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at 25% 40%, #dbeee6, transparent 65%), var(--bg);
+}
+.loginCard {
+  display: grid;
+  grid-template-columns: 1fr 1.14fr;
+  max-width: 880px;
+  width: 100%;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 64px #133e3212;
+  border-radius: 22px;
+  overflow: hidden;
+  background: white;
+}
+.loginArt {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 510px;
+  padding: 36px;
+  color: white;
+  background: #103a33;
+}
+.loginArt .radar {
+  width: 116%;
+  right: -8%;
+  top: 46%;
+  mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
+}
+.loginArt p {
+  color: #c6e5dd;
+  max-width: 270px;
+}
+.loginFields {
+  padding: clamp(24px, 5vw, 62px);
+  align-self: center;
+}
+.loginFields input {
+  height: 46px;
+}
+.loginFields #password {
+  padding-right: 44px;
+}
+.loginFields .alert {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .loginCard {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 440px;
+  }
+  .loginArt {
+    min-height: 0;
+    padding: 22px;
+  }
+  .loginArt .radar,
+  .loginArt > div:last-child {
+    display: none;
+  }
+}
